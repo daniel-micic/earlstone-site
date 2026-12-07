@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earlstone, a medieval castle builder</title>
+<meta name="description" content="Earlstone is a medieval castle builder with no grid: walls follow the land, and castles grow the way real ones did. In development by a solo dev.">
+<meta property="og:title" content="Earlstone">
+<meta property="og:description" content="A medieval castle builder with no grid. Walls follow the land, and castles grow the way real ones did.">
+<meta property="og:image" content="https://earlstonegame.com/media/og.jpg">
+<meta property="og:url" content="https://earlstonegame.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1a120c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1a120c;
+    --bg-2: #241911;
+    --ink: #ffffff;
+    --muted: #ffffff;
+    --gold: #ffffff;
+    --line: rgba(255, 255, 255, 0.35);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body {
+    font-family: "IM Fell English", Georgia, "Times New Roman", serif;
+    font-size: 1.2rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+
+  /* Hero: the teaser plays once and stays on its last frame (the title). */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: min(100vh, 56.25vw);
+    min-height: 220px;
+    overflow: hidden;
+    background: #2a1a10 url("media/poster.jpg") center / cover no-repeat;
+  }
+  .hero video {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .hero::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 18%;
+    background: linear-gradient(to bottom, rgba(26, 18, 12, 0), var(--bg));
+    pointer-events: none;
+  }
+
+  main {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+    text-align: center;
+  }
+  .lead { font-size: 1.45rem; margin: 0 0 1rem; }
+  p { margin: 0 0 1rem; color: var(--muted); }
+  .links {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem;
+    list-style: none; padding: 0; margin: 2.5rem 0 3rem;
+  }
+  .links a {
+    display: inline-flex; align-items: center; min-height: 48px;
+    padding: 0.55rem 1.35rem;
+    border: 1px solid var(--line); border-radius: 999px;
+    color: var(--ink); text-decoration: none;
+    background: var(--bg-2);
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+  }
+  .links a:hover, .links a:focus-visible { border-color: var(--gold); color: var(--gold); }
+  .links a.primary { background: #ffffff; border-color: #ffffff; color: #1a120c; }
+  .links a.primary:hover, .links a.primary:focus-visible { background: rgba(255, 255, 255, 0.85); color: #1a120c; }
+  a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+  .contact { font-size: 1.05rem; }
+  .contact a { color: var(--ink); text-underline-offset: 3px; }
+  footer { padding: 0 1.5rem 2.5rem; text-align: center; font-size: 0.9rem; color: #ffffff; }
+
+  @media (max-width: 600px) {
+    body { font-size: 1.1rem; }
+    .lead { font-size: 1.25rem; }
+    main { padding-top: 1.75rem; }
+  }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <video id="teaser" autoplay muted playsinline preload="auto" poster="media/poster.jpg" aria-label="Earlstone teaser: a castle on a hill at sunset">
+      <source src="media/teaser.webm" type="video/webm">
+      <source src="media/teaser.mp4" type="video/mp4">
+    </video>
+    <h1 class="sr-only">Earlstone</h1>
+  </header>
+
+  <main>
+    <p class="lead">Earlstone is a medieval castle builder. Castle building itself is fully grid-less, organic and historically accurate.</p>
+    <p>Along with castles, player takes care of their domain. Its settlements and lands provide everything player needs for the build in a board-game-like fashion.</p>
+    <ul class="links">
+      <li><a class="primary" href="https://discord.gg/yS7XzuVWKf">Join the Discord</a></li>
+      <li><a href="https://www.reddit.com/r/Earlstone/">Reddit</a></li>
+      <li><a href="https://x.com/earlstonegame">X</a></li>
+      <li><a href="https://www.youtube.com/@earlstonegame">YouTube</a></li>
+      <li><a href="https://www.instagram.com/earlstonegame/">Instagram</a></li>
+    </ul>
+
+    <p class="contact">Press, creators and everyone else: <a href="mailto:earlstonegame@gmail.com">earlstonegame@gmail.com</a></p>
+  </main>
+
+  <footer>© 2026 Earlstone</footer>
+
+<script>
+  // Respect reduced motion: show the final title frame instead of playing.
+  (function () {
+    var v = document.getElementById("teaser");
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      v.removeAttribute("autoplay");
+      v.pause();
+      v.addEventListener("loadedmetadata", function () { v.currentTime = Math.max(0, v.duration - 0.05); }, { once: true });
+    }
+  })();
+</script>
+</body>
+</html>
